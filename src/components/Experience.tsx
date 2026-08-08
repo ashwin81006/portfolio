@@ -12,8 +12,9 @@ export default function Experience() {
       period: "Summer Internship",
       icon: Briefcase,
       achievements: [
-        "Contributed to the development of MyBeat Crest, a health and wellness application for Windows.",
-        "Worked on integrating backend data services and cross-platform application features."
+        "Contributed to the development of MyBeat Crest, a hospital management and analytics application used for administrative and operational monitoring.",
+        "Built predictive machine learning models in Python and deployed them via FastAPI to provide data-driven insights for hospital operations.",
+        "Developed cross-platform data visualization dashboards and application interfaces using C#, .NET, and .NET MAUI."
       ]
     },
     {

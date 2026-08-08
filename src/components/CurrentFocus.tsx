@@ -16,9 +16,9 @@ export default function CurrentFocus() {
       description: "Learning how to design scalable and reliable backend architectures for modern applications."
     },
     {
-      title: "Advanced .NET Architecture",
+      title: "C# & .NET",
       icon: Layers,
-      description: "Exploring clean architecture, microservices, and advanced design patterns in the ASP.NET Core ecosystem."
+      description: "Exploring better application structure, APIs, Entity Framework Core, and design patterns while building projects."
     }
   ];
 

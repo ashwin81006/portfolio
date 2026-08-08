@@ -22,7 +22,13 @@ body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  cursor: none;
+}
+
+/* Hide default cursor on desktop where CustomCursor is active */
+@media (min-width: 768px) {
+  *, body, a, button, [role="button"], input, select, textarea {
+    cursor: none !important;
+  }
 }
 
 .glass {

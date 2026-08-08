@@ -26,7 +26,7 @@ export default function QuickStats() {
   }, []);
 
   const displayStats = [
-    { label: "LeetCode Problems", value: stats.leetcode, suffix: "+" },
+    { label: "LeetCode Problems", value: stats.leetcode, suffix: "" },
     { label: "GitHub Repositories", value: stats.github, suffix: "" },
   ];
 

@@ -17,13 +17,13 @@ export default function Contact() {
         >
           <div className="inline-flex items-center gap-2 text-[#00ff99] font-mono mb-4">
             <span>08.</span>
-            <span>What&apos;s Next?</span>
+            <span>Let&apos;s Connect</span>
           </div>
           <h2 className="text-4xl md:text-6xl font-bold font-display text-white mb-6">
             Get In Touch
           </h2>
           <p className="text-zinc-400 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
-            Interested in my projects, want to collaborate, or just want to talk tech? Feel free to reach out.
+            Interested in a project, want to collaborate, or just want to talk tech? Feel free to reach out.
           </p>
         </motion.div>
 
@@ -37,7 +37,7 @@ export default function Contact() {
             <FaGithub size={24} className="text-zinc-400 group-hover:text-[#00ff99]" />
           </a>
           <a
-            href="#"
+            href="https://www.linkedin.com/in/ashwin-siva-ab5217377/"
             target="_blank"
             rel="noopener noreferrer"
             className="w-14 h-14 rounded-2xl glass flex items-center justify-center hover:bg-[#00ff99]/10 hover:text-[#00ff99] transition-all hover:-translate-y-2 group"
@@ -45,7 +45,7 @@ export default function Contact() {
             <FaLinkedin size={24} className="text-zinc-400 group-hover:text-[#00ff99]" />
           </a>
           <a
-            href="#"
+            href="https://leetcode.com/u/ASHWIN878/"
             target="_blank"
             rel="noopener noreferrer"
             className="w-14 h-14 rounded-2xl glass flex items-center justify-center hover:bg-[#00ff99]/10 hover:text-[#00ff99] transition-all hover:-translate-y-2 group"

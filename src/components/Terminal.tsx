@@ -21,14 +21,14 @@ export default function Terminal() {
   const inputRef = useRef<HTMLInputElement>(null);
 
   const commands: Record<string, string> = {
-    help: "Available commands: whoami, journey, stack, dotnet, projects, online, resume, contact, clear",
+    help: "Available commands: whoami, experience, stack, dotnet, projects, online, resume, contact, clear",
     whoami: "Navigating to About section...",
-    journey: "Navigating to Things I've Explored...",
+    experience: "Navigating to Experience timeline...",
     stack: "Navigating to Tech Stack...",
     dotnet: "Navigating to Building with .NET...",
     projects: "Navigating to Featured Projects...",
     online: "Navigating to Find Me Online...",
-    resume: "Navigating to Contact / Resume...",
+    resume: "Downloading resume PDF...",
     contact: "Navigating to Contact section...",
   };
 
@@ -50,29 +50,42 @@ export default function Terminal() {
     }
 
     if (commands[cmd]) {
-      newHistory.push({ id: Date.now().toString() + "-out", type: "output", text: commands[cmd] });
       
-      // Handle Navigation
-      const navMap: Record<string, string> = {
-        whoami: "about-section",
-        journey: "journey",
-        stack: "stack",
-        dotnet: "dotnet",
-        projects: "projects",
-        online: "online",
-        resume: "contact",
-        contact: "contact"
-      };
-
-      if (navMap[cmd]) {
+      // Handle Navigation & Download
+      if (cmd === 'resume') {
+        newHistory.push({ id: Date.now().toString() + "-out", type: "output", text: "Downloading resume PDF..." });
         setTimeout(() => {
-          const el = document.getElementById(navMap[cmd]);
-          if (el) {
-            // Scroll to element accounting for fixed header if any
-            const y = el.getBoundingClientRect().top + window.scrollY - 100;
-            window.scrollTo({ top: y, behavior: 'smooth' });
-          }
-        }, 300);
+          const link = document.createElement('a');
+          link.href = '/resume.pdf';
+          link.download = 'Ashwin_Siva_Resume.pdf';
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+        }, 500);
+      } else {
+        newHistory.push({ id: Date.now().toString() + "-out", type: "output", text: commands[cmd] });
+        
+        // Handle Navigation
+        const navMap: Record<string, string> = {
+          whoami: "about-section",
+          experience: "experience",
+          stack: "stack",
+          dotnet: "focus",
+          projects: "projects",
+          online: "online",
+          contact: "resume"
+        };
+
+        if (navMap[cmd]) {
+          setTimeout(() => {
+            const el = document.getElementById(navMap[cmd]);
+            if (el) {
+              // Scroll to element accounting for fixed header if any
+              const y = el.getBoundingClientRect().top + window.scrollY - 100;
+              window.scrollTo({ top: y, behavior: 'smooth' });
+            }
+          }, 300);
+        }
       }
     } else {
       newHistory.push({ id: Date.now().toString() + "-err", type: "error", text: `'${cmd}' is not recognized as an internal or external command.` });

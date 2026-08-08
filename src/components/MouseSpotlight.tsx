@@ -28,11 +28,11 @@ export default function MouseSpotlight() {
 
   return (
     <motion.div
-      className="pointer-events-none fixed top-0 left-0 w-[500px] h-[500px] rounded-full bg-[#00ff99] opacity-[0.03] blur-[80px] z-[-1] hidden md:block"
+      className="pointer-events-none fixed top-0 left-0 w-[600px] h-[600px] rounded-full bg-[#00ff99] opacity-[0.08] blur-[100px] z-[0] hidden md:block mix-blend-screen"
       style={{
         x: smoothX,
         y: smoothY,
-        opacity: isVisible ? 0.03 : 0,
+        opacity: isVisible ? 0.08 : 0,
       }}
     />
   );

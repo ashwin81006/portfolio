@@ -16,7 +16,7 @@ import ScrollReset from "@/components/ScrollReset";
 
 export default function Home() {
   return (
-    <main className="min-h-screen relative overflow-hidden bg-black text-white selection:bg-[#00ff99]/30 selection:text-white">
+    <main className="min-h-screen relative overflow-hidden text-white selection:bg-[#00ff99]/30 selection:text-white">
       <ScrollReset />
       <CustomCursor />
       <MouseSpotlight />

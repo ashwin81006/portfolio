@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Code2, Server, Layers, Database, LayoutTemplate, Terminal } from "lucide-react";
+import { Code2, Server, Layers, Database, LayoutTemplate, Terminal, Cpu } from "lucide-react";
 import { FaJava, FaPython, FaJs, FaHtml5, FaCss3Alt, FaGithub, FaLinux } from "react-icons/fa";
 
 export default function TechStack() {
@@ -13,13 +13,13 @@ export default function TechStack() {
         { name: "Python", icon: FaPython },
         { name: "C++", icon: Code2 },
         { name: "Java", icon: FaJava },
-        { name: "JavaScript", icon: FaJs }
+        { name: "JavaScript", icon: FaJs },
+        { name: "SQL", icon: Database }
       ]
     },
     {
       title: ".NET",
       items: [
-        { name: ".NET", icon: Layers },
         { name: "ASP.NET Core", icon: Layers },
         { name: ".NET MAUI", icon: LayoutTemplate },
         { name: "Entity Framework Core", icon: Database }
@@ -28,27 +28,46 @@ export default function TechStack() {
     {
       title: "DATA & ML",
       items: [
-        { name: "SQL", icon: Database },
-        { name: "PostgreSQL", icon: Database },
-        { name: "SQL Server", icon: Database },
-        { name: "MySQL", icon: Database },
         { name: "Pandas", icon: Database },
         { name: "NumPy", icon: Code2 },
-        { name: "scikit-learn", icon: Code2 }
+        { name: "scikit-learn", icon: Code2 },
+        { name: "Machine Learning", icon: Code2 }
       ]
     },
     {
-      title: "WEB & TOOLS",
+      title: "WEB",
       items: [
         { name: "HTML", icon: FaHtml5 },
-        { name: "CSS", icon: FaCss3Alt },
-        { name: "FastAPI", icon: Server },
+        { name: "CSS", icon: FaCss3Alt }
+      ]
+    },
+    {
+      title: "DATABASES",
+      items: [
+        { name: "PostgreSQL", icon: Database },
+        { name: "SQL Server", icon: Database },
+        { name: "MySQL", icon: Database }
+      ]
+    },
+    {
+      title: "TOOLS",
+      items: [
         { name: "Git", icon: FaGithub },
+        { name: "GitHub", icon: FaGithub },
         { name: "Swagger", icon: Server },
         { name: "Postman", icon: Server },
         { name: "Visual Studio", icon: Code2 },
         { name: "VS Code", icon: Code2 },
         { name: "Linux", icon: FaLinux }
+      ]
+    },
+    {
+      title: "HARDWARE & IOT",
+      items: [
+        { name: "Arduino", icon: Cpu },
+        { name: "Raspberry Pi", icon: Cpu },
+        { name: "ESP8266", icon: Cpu },
+        { name: "IoT", icon: Layers }
       ]
     }
   ];

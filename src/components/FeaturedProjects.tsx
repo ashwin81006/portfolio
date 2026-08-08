@@ -6,35 +6,51 @@ import { motion } from "framer-motion";
 
 const detailedProjects = [
   {
-    name: "ReviewFlow",
-    type: "Personal Project",
-    solution: "ReviewFlow is a scheduling system designed to manage faculty project reviews and evaluations in a college environment. It organizes review slots, helps prevent scheduling conflicts, and gives students clear review timings across web, Android and Windows.",
-    tech: ["C#", "ASP.NET Core", ".NET MAUI", "PostgreSQL", "Entity Framework Core"],
-    github: "https://github.com/ashwin81006/ReviewFlow",
-    demo: ""
-  },
-  {
     name: "MyBeat Crest",
     type: "Internship Project",
-    solution: "A health and wellness application built for Windows. Integrated backend data services and developed cross-platform features to track wellness metrics.",
+    solution: "MyBeat Crest is a hospital management and analytics application designed for administrators, executives, and facility teams. It provides a centralized dashboard for monitoring operational metrics, overseeing facility information, and accessing key institutional data through a unified interface.",
+    features: [
+      "Executive Dashboard",
+      "Operational Analytics",
+      "Facility Oversight",
+      "Administrative Controls",
+      "Institutional Data Monitoring"
+    ],
     tech: ["C#", ".NET MAUI", "ASP.NET Core"],
     github: "",
-    demo: "https://apps.microsoft.com/detail/9plf4g3pjk0h?hl=en-US&gl=IN"
+    demo: "https://apps.microsoft.com/detail/9plf4g3pjk0h?hl=en-US&gl=IN",
+    demoText: "View on Microsoft Store →"
+  },
+  {
+    name: "DiskScope",
+    type: "Personal Project",
+    solution: "A Windows disk-usage analyzer that scans folders and files, identifies large files and directories, and visualizes storage usage through an interactive desktop interface. The scanning engine uses C++ for filesystem analysis, while a Python/PyQt6 interface presents the results with folder navigation, file details, charts, and storage statistics.",
+    tech: ["C++", "Python", "PyQt6", "JSON", "Matplotlib"],
+    github: "https://github.com/ashwin81006/DiskScope",
+    demo: ""
   },
   {
     name: "SentinelX",
     type: "Personal Project",
-    solution: "A lightweight Windows system-monitoring application for tracking CPU, memory, and network usage in real time.",
-    tech: ["C#", ".NET", "Windows API"],
-    github: "https://github.com/ashwin81006/SentinelX",
+    solution: "An AI-powered security system that monitors login activity in real time and identifies suspicious authentication attempts. It combines risk scoring, geolocation, threat intelligence, and Isolation Forest-based anomaly detection to detect threats such as brute-force attacks and unusual login behaviour, with a centralized dashboard for security analysis and user activity monitoring.",
+    tech: ["Python", "Machine Learning", "Isolation Forest", "Security", "Threat Detection"],
+    github: "https://github.com/ashwin81006/sentinelx-security-monitoring-system",
     demo: ""
   },
   {
-    name: "Smart Nutrition and Health Prediction",
-    type: "Personal Project",
-    solution: "A data-driven machine learning system that predicts potential health outcomes and deficiencies based on a user's nutritional intake history.",
+    name: "Smart Nutrition & Health Prediction System",
+    type: "Machine Learning Project",
+    solution: "A Python-based machine learning application that analyzes nutritional and dietary data to generate health-related predictions and insights. The project combines data preprocessing and machine learning with a simple application workflow to explore how dietary patterns can be used for predictive analysis.",
     tech: ["Python", "Machine Learning", "Pandas", "scikit-learn"],
     github: "https://github.com/ashwin81006/Smart-Nutrition-and-Health-Prediction-System",
+    demo: ""
+  },
+  {
+    name: "Dual Arena",
+    type: "Game Development Project",
+    solution: "An interactive multiplayer 2D arena game featuring dynamic combat mechanics, real-time player interactions, and custom game physics.",
+    tech: ["C#", "Unity", "Game Development"],
+    github: "https://github.com/ashwin81006/dual-arena-game",
     demo: ""
   }
 ];
@@ -96,9 +112,22 @@ export default function FeaturedProjects() {
                     </div>
                   </div>
 
-                  <p className="text-zinc-400 text-base leading-relaxed font-sans font-light mb-8 flex-1">
-                    {project.solution}
-                  </p>
+                  <div className="flex flex-col flex-1 mb-8">
+                    <p className="text-zinc-400 text-base leading-relaxed font-sans font-light">
+                      {project.solution}
+                    </p>
+                    
+                    {project.features && project.features.length > 0 && (
+                      <ul className="space-y-2 mt-4">
+                        {project.features.map((feature, i) => (
+                          <li key={i} className="text-zinc-300 font-sans font-light text-sm flex items-start gap-3">
+                            <span className="text-[#00ff99] mt-1.5 text-[10px] opacity-80">●</span>
+                            {feature}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
                   
                   {/* Footer: Tech Stack Chips & Links */}
                   <div className="mt-auto pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
@@ -117,8 +146,8 @@ export default function FeaturedProjects() {
                         </a>
                       )}
                       {project.demo && (
-                        <a href={project.demo} target="_blank" rel="noopener noreferrer" className="text-zinc-500 hover:text-[#00ff99] transition-all bg-black p-2 rounded-full border border-white/10 hover:border-[#00ff99]/30" title="View App">
-                          <ExternalLink size={18} />
+                        <a href={project.demo} target="_blank" rel="noopener noreferrer" className={`text-zinc-500 hover:text-[#00ff99] transition-all bg-black rounded-full border border-white/10 hover:border-[#00ff99]/30 flex items-center justify-center ${project.demoText ? 'px-4 py-2 gap-2 text-sm font-medium' : 'p-2'}`} title="View App">
+                          {project.demoText ? project.demoText : <ExternalLink size={18} />}
                         </a>
                       )}
                     </div>

@@ -47,7 +47,9 @@ export default function CustomCursor() {
 
   return (
     <motion.div
-      className="fixed top-0 left-0 w-8 h-8 rounded-full pointer-events-none z-[100] border border-[#00ff99]/50 flex items-center justify-center bg-[#00ff99]/5 backdrop-blur-sm hidden md:flex"
+      className={`fixed top-0 left-0 w-8 h-8 rounded-full pointer-events-none z-[100] flex items-center justify-center transition-colors duration-300 hidden md:flex ${
+        isHovering ? "border border-[#00ff99] bg-[#00ff99]/20" : "border border-[#00ff99]/50 bg-[#00ff99]/5 backdrop-blur-sm"
+      }`}
       style={{
         x: cursorXSpring,
         y: cursorYSpring,
@@ -55,7 +57,7 @@ export default function CustomCursor() {
         scale: isHovering ? 1.5 : 1,
       }}
     >
-      <div className={`w-1 h-1 bg-[#00ff99] rounded-full transition-opacity duration-300 ${isHovering ? 'opacity-0' : 'opacity-100'}`} />
+      <div className={`bg-[#00ff99] rounded-full transition-all duration-300 ${isHovering ? 'w-2 h-2' : 'w-1 h-1'}`} />
     </motion.div>
   );
 }

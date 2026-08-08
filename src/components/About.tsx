@@ -25,13 +25,10 @@ export default function About() {
             <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#00ff99]/30 to-transparent" />
             
             <p>
-              I&apos;m an Integrated M.Sc. Data Science student at PSG College of Technology.
+              I&apos;m an Integrated M.Sc. Data Science student at PSG College of Technology. My interests span software development, C#/.NET, databases, web development, and machine learning.
             </p>
             <p>
-              I enjoy exploring technology by building things rather than only studying concepts in class. My interests span software development, C#/.NET, databases, web development and machine learning.
-            </p>
-            <p>
-              I&apos;ve worked on projects ranging from backend APIs and cross-platform applications to data and machine-learning based systems. Each project has mainly been a way for me to learn something new and understand how different parts of software fit together.
+              I&apos;ve built projects ranging from backend APIs and cross-platform applications to machine-learning systems and hardware experiments. I enjoy picking up unfamiliar technologies and figuring them out by actually building with them.
             </p>
           </div>
         </motion.div>
