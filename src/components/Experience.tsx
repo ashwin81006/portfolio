@@ -1,93 +1,94 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Briefcase } from "lucide-react";
+import { Briefcase, Users } from "lucide-react";
 
 export default function Experience() {
   const experiences = [
     {
-      id: 1,
       role: "Data Analyst Intern",
       company: "UVS Cube Infotech",
-      date: "Summer Intern",
-      description: "[Editable placeholder: Conducted data analysis, created visual dashboards, and developed data pipelines to support business decision-making.]",
+      location: "Remote / On-site",
+      period: "Summer Internship",
+      icon: Briefcase,
+      achievements: [
+        "Contributed to the development of MyBeat Crest, a health and wellness application for Windows.",
+        "Worked on integrating backend data services and cross-platform application features."
+      ]
     },
     {
-      id: 2,
-      role: "Software Development Intern",
-      company: "MyBeatCrest",
-      date: "Internship",
-      description: "[Editable placeholder: Developed backend services using C# and integrated machine learning models to improve music beat categorization and search capabilities.]",
-    },
-  ];
-
-  const leadership = [
-    {
-      id: 1,
       role: "Placement Representative",
-      company: "Department of Applied Mathematics and Computational Sciences, PSG College of Technology",
-      date: "Current",
+      company: "M.Sc. Data Science, PSG College of Technology",
+      location: "Coimbatore, India",
+      period: "Current",
+      icon: Users,
+      achievements: [
+        "Coordinate placement activities and opportunities for the M.Sc. Data Science class."
+      ]
     }
   ];
 
   return (
-    <section id="experience" className="py-24 relative z-10">
-      <div className="max-w-4xl mx-auto px-4 md:px-6">
+    <section id="experience" className="py-24 relative z-10 border-t border-white/5">
+      <div className="max-w-5xl mx-auto px-4 md:px-6">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="text-3xl md:text-4xl font-bold mb-12 flex items-center gap-4">
-            <span className="text-[#00ff99] font-mono text-xl">04.</span>
-            Experience
-            <div className="h-[1px] flex-1 bg-white/10 ml-4 hidden sm:block" />
-          </h2>
-
-          <div className="space-y-8">
-            {experiences.map((exp) => (
-              <div key={exp.id} className="relative pl-8 md:pl-0">
-                <div className="md:grid md:grid-cols-4 md:gap-8 items-start">
-                  <div className="hidden md:block text-zinc-400 font-mono text-sm mt-1">
-                    {exp.date}
-                  </div>
-                  <div className="md:col-span-3 glass p-6 rounded-2xl group hover:border-[#00ff99]/30 transition-colors">
-                    <div className="md:hidden text-[#00ff99] font-mono text-xs mb-2">
-                      {exp.date}
-                    </div>
-                    <h3 className="text-xl font-bold text-white group-hover:text-[#00ff99] transition-colors">
-                      {exp.role}
-                    </h3>
-                    <div className="text-lg text-zinc-300 mb-4 flex items-center gap-2">
-                      <Briefcase size={16} className="text-zinc-500" />
-                      {exp.company}
-                    </div>
-                    <p className="text-zinc-400 text-sm leading-relaxed">
-                      {exp.description}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            ))}
+          <div className="mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold font-display flex items-center gap-4">
+              <span className="text-[#00ff99] font-mono text-xl">06.</span>
+              Experience
+              <div className="h-[1px] flex-1 bg-white/10 ml-4 hidden sm:block" />
+            </h2>
           </div>
 
-          <h2 className="text-2xl md:text-3xl font-bold mt-24 mb-12 flex items-center gap-4">
-            <span className="text-[#00ff99] font-mono text-xl">05.</span>
-            Leadership
-            <div className="h-[1px] flex-1 bg-white/10 ml-4 hidden sm:block" />
-          </h2>
+          <div className="flex flex-col gap-6">
+            {experiences.map((exp, idx) => (
+              <motion.div
+                key={exp.role + exp.company}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: idx * 0.1 }}
+                className="group relative bg-white/[0.02] border border-white/10 rounded-xl p-6 md:p-8 hover:border-[#00ff99]/30 hover:bg-white/[0.04] transition-all duration-300"
+              >
+                <div className="grid grid-cols-1 md:grid-cols-[minmax(220px,0.8fr)_minmax(0,1.6fr)] gap-6 md:gap-12 items-start">
+                  
+                  {/* Left Column: Metadata */}
+                  <div className="flex flex-col h-full relative pt-1 md:pt-0">
+                    <div className="flex items-center gap-3 mb-4">
+                      <div className="w-10 h-10 rounded-full bg-black border border-white/20 flex items-center justify-center text-zinc-400 group-hover:text-[#00ff99] group-hover:border-[#00ff99]/30 transition-all">
+                        <exp.icon size={18} />
+                      </div>
+                      <div>
+                        <h3 className="text-lg font-bold font-display text-white group-hover:text-[#00ff99] transition-colors">{exp.role}</h3>
+                        <div className="text-zinc-400 text-sm font-sans">{exp.company}</div>
+                      </div>
+                    </div>
+                    
+                    <div className="ml-[3.25rem]">
+                      <div className="text-zinc-500 font-mono text-sm">{exp.period}</div>
+                      <div className="text-zinc-600 text-sm mt-1">{exp.location}</div>
+                    </div>
+                  </div>
+                  
+                  {/* Right Column: Content */}
+                  <div className="relative pt-1">
+                    <ul className="space-y-4">
+                      {exp.achievements.map((achievement, i) => (
+                        <li key={i} className="text-zinc-300 font-sans font-light leading-relaxed flex items-start gap-4">
+                          <span className="text-[#00ff99] mt-1.5 text-xs opacity-80">▹</span>
+                          <span>{achievement}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
 
-          <div className="space-y-8">
-            {leadership.map((lead) => (
-              <div key={lead.id} className="glass p-6 rounded-2xl border-l-4 border-l-[#00ff99]">
-                <h3 className="text-xl font-bold text-white mb-2">
-                  {lead.role}
-                </h3>
-                <p className="text-zinc-400">
-                  {lead.company}
-                </p>
-              </div>
+                </div>
+              </motion.div>
             ))}
           </div>
         </motion.div>

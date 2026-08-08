@@ -1,37 +1,38 @@
 import CustomCursor from "@/components/CustomCursor";
 import MouseSpotlight from "@/components/MouseSpotlight";
+import InteractiveBackground from "@/components/InteractiveBackground";
 import Terminal from "@/components/Terminal";
-import Hero from "@/components/Hero";
+import Introduction from "@/components/Introduction";
+import QuickStats from "@/components/QuickStats";
 import About from "@/components/About";
 import MyPhilosophy from "@/components/MyPhilosophy";
-import TechJourney from "@/components/TechJourney";
-import Skills from "@/components/Skills";
+import TechStack from "@/components/TechStack";
 import CurrentFocus from "@/components/CurrentFocus";
 import FeaturedProjects from "@/components/FeaturedProjects";
-import GithubActivity from "@/components/GithubActivity";
+import FindMeOnline from "@/components/FindMeOnline";
 import Experience from "@/components/Experience";
 import Contact from "@/components/Contact";
+import ScrollReset from "@/components/ScrollReset";
 
 export default function Home() {
   return (
-    <main className="min-h-screen relative overflow-hidden">
+    <main className="min-h-screen relative overflow-hidden bg-black text-white selection:bg-[#00ff99]/30 selection:text-white">
+      <ScrollReset />
       <CustomCursor />
       <MouseSpotlight />
-      
-      {/* Background Grid */}
-      <div className="fixed inset-0 z-[-2] h-full w-full bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]" />
+      <InteractiveBackground />
       
       <div className="relative z-10 flex flex-col">
         <Terminal />
-        <Hero />
+        <Introduction />
+        <QuickStats />
         <About />
         <MyPhilosophy />
-        <TechJourney />
-        <Skills />
+        <TechStack />
         <CurrentFocus />
         <FeaturedProjects />
-        <GithubActivity />
         <Experience />
+        <FindMeOnline />
         <Contact />
       </div>
     </main>

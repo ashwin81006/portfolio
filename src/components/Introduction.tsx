@@ -6,12 +6,10 @@ import { ArrowRight, Code2, Download } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import Link from "next/link";
 
-const titles = [
+const subtitles = [
   "C# Developer",
-  ".NET Backend Developer",
-  ".NET MAUI Developer",
-  "Software Engineer",
-  "Integrated M.Sc Data Science Student",
+  ".NET Developer",
+  "Data Science Student"
 ];
 
 const floatingIcons = [
@@ -23,12 +21,12 @@ const floatingIcons = [
   { name: "API", color: "#00ff99", x: -50, y: 10, delay: 1.0 },
 ];
 
-export default function Hero() {
+export default function Introduction() {
   const [titleIndex, setTitleIndex] = useState(0);
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setTitleIndex((prev) => (prev + 1) % titles.length);
+      setTitleIndex((prev) => (prev + 1) % subtitles.length);
     }, 3000);
     return () => clearInterval(interval);
   }, []);
@@ -44,7 +42,7 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <h1 className="text-5xl md:text-7xl font-bold tracking-tight text-white mb-2">
+            <h1 className="text-5xl md:text-7xl font-bold font-display tracking-tight text-white mb-2">
               ASHWIN <span className="text-gradient-emerald">SIVA</span>
             </h1>
             
@@ -58,7 +56,7 @@ export default function Hero() {
                   transition={{ duration: 0.5, ease: "anticipate" }}
                   className="text-xl md:text-2xl font-mono text-zinc-400 absolute"
                 >
-                  {titles[titleIndex]}
+                  {subtitles[titleIndex]}
                 </motion.div>
               </AnimatePresence>
             </div>
@@ -70,8 +68,8 @@ export default function Hero() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="text-lg text-zinc-400 max-w-xl flex flex-col gap-4 leading-relaxed"
           >
-            <p>
-              I am a software engineer focused on building, debugging, and scaling practical applications. Driven by hands-on development rather than just theory, I specialize in the .NET ecosystem to architect robust backend systems and turn ideas into production-ready software.
+            <p className="text-zinc-400 text-lg md:text-xl leading-relaxed mb-10 max-w-2xl font-light">
+              I enjoy learning by building. I work with C#, .NET, databases, web technologies and machine learning, and I like turning ideas into working applications through hands-on experimentation.
             </p>
           </motion.div>
 
@@ -79,30 +77,35 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="flex flex-wrap gap-4 mt-4"
+            className="flex flex-col gap-6 mt-4"
           >
-            <Link
-              href="#projects"
-              className="px-6 py-3 rounded-full bg-[#00ff99] text-black font-semibold flex items-center gap-2 hover:bg-[#00cc7a] transition-all hover:scale-105 active:scale-95"
-            >
-              Projects <ArrowRight size={18} />
-            </Link>
-            <Link
-              href="#resume"
-              className="px-6 py-3 rounded-full glass text-white font-medium flex items-center gap-2 hover:bg-white/10 transition-all hover:scale-105 active:scale-95"
-            >
-              Resume <Download size={18} />
-            </Link>
+            <div className="flex flex-wrap gap-4">
+              <Link
+                href="#projects"
+                className="px-6 py-3 rounded-full bg-[#00ff99] text-black font-semibold flex items-center gap-2 hover:bg-[#00cc7a] transition-all hover:scale-105 active:scale-95"
+              >
+                Projects <ArrowRight size={18} />
+              </Link>
+              <Link
+                href="#resume"
+                className="px-6 py-3 rounded-full glass text-white font-medium flex items-center gap-2 hover:bg-white/10 transition-all hover:scale-105 active:scale-95"
+              >
+                Resume <Download size={18} />
+              </Link>
+            </div>
             
-            <div className="flex items-center gap-3 ml-2">
-              <a href="https://github.com/ashwin81006" target="_blank" rel="noopener noreferrer" className="p-3 rounded-full glass hover:text-[#00ff99] hover:border-[#00ff99]/50 transition-all hover:scale-110">
-                <FaGithub size={20} />
+            <div className="flex flex-wrap items-center gap-3">
+              <a href="https://github.com/ashwin81006" target="_blank" rel="noopener noreferrer" title="GitHub Profile" className="px-4 py-2.5 rounded-full bg-white/[0.02] border border-white/10 text-zinc-400 hover:text-[#00ff99] hover:border-[#00ff99]/30 transition-all hover:scale-105 flex items-center gap-2">
+                <FaGithub size={18} />
+                <span className="text-sm font-medium font-sans">GitHub</span>
               </a>
-              <a href="#" target="_blank" rel="noopener noreferrer" className="p-3 rounded-full glass hover:text-[#00ff99] hover:border-[#00ff99]/50 transition-all hover:scale-110">
-                <FaLinkedin size={20} />
+              <a href="https://www.linkedin.com/in/ashwin-siva" target="_blank" rel="noopener noreferrer" title="LinkedIn Profile" className="px-4 py-2.5 rounded-full bg-white/[0.02] border border-white/10 text-zinc-400 hover:text-[#00ff99] hover:border-[#00ff99]/30 transition-all hover:scale-105 flex items-center gap-2">
+                <FaLinkedin size={18} />
+                <span className="text-sm font-medium font-sans">LinkedIn</span>
               </a>
-              <a href="#" target="_blank" rel="noopener noreferrer" className="p-3 rounded-full glass hover:text-[#00ff99] hover:border-[#00ff99]/50 transition-all hover:scale-110">
-                <Code2 size={20} />
+              <a href="https://leetcode.com/u/ASHWIN878/" target="_blank" rel="noopener noreferrer" title="LeetCode Profile" className="px-4 py-2.5 rounded-full bg-white/[0.02] border border-white/10 text-zinc-400 hover:text-[#00ff99] hover:border-[#00ff99]/30 transition-all hover:scale-105 flex items-center gap-2">
+                <Code2 size={18} />
+                <span className="text-sm font-medium font-sans">LeetCode</span>
               </a>
             </div>
           </motion.div>

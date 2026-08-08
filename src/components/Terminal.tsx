@@ -1,59 +1,159 @@
 "use client";
 
-import { useState } from "react";
 import { motion } from "framer-motion";
+import { Terminal as TerminalIcon } from "lucide-react";
+import { useState, useRef, useEffect } from "react";
+
+interface OutputLine {
+  id: string;
+  type: "command" | "output" | "error";
+  text: string;
+}
 
 export default function Terminal() {
-  const [activeTab, setActiveTab] = useState("whoami");
+  const [input, setInput] = useState("");
+  const [history, setHistory] = useState<OutputLine[]>([
+    { id: "init-1", type: "output", text: "Portfolio OS [Version 1.0.0]" },
+    { id: "init-2", type: "output", text: "Type 'help' to see available commands." },
+  ]);
+  
+  const containerRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
-  const tabs = [
-    { id: "whoami", label: "whoami", href: "#about-section" },
-    { id: "journey", label: "journey", href: "#journey" },
-    { id: "stack", label: "stack", href: "#skills" },
-    { id: "projects", label: "projects", href: "#projects" },
-    { id: "resume", label: "resume", href: "#resume" },
-  ];
+  const commands: Record<string, string> = {
+    help: "Available commands: whoami, journey, stack, dotnet, projects, online, resume, contact, clear",
+    whoami: "Navigating to About section...",
+    journey: "Navigating to Things I've Explored...",
+    stack: "Navigating to Tech Stack...",
+    dotnet: "Navigating to Building with .NET...",
+    projects: "Navigating to Featured Projects...",
+    online: "Navigating to Find Me Online...",
+    resume: "Navigating to Contact / Resume...",
+    contact: "Navigating to Contact section...",
+  };
+
+  const handleCommand = (e: React.FormEvent) => {
+    e.preventDefault();
+    const cmd = input.trim().toLowerCase();
+    
+    if (!cmd) return;
+
+    const newHistory: OutputLine[] = [
+      ...history,
+      { id: Date.now().toString(), type: "command", text: `portfolio> ${input}` }
+    ];
+
+    if (cmd === "clear") {
+      setHistory([]);
+      setInput("");
+      return;
+    }
+
+    if (commands[cmd]) {
+      newHistory.push({ id: Date.now().toString() + "-out", type: "output", text: commands[cmd] });
+      
+      // Handle Navigation
+      const navMap: Record<string, string> = {
+        whoami: "about-section",
+        journey: "journey",
+        stack: "stack",
+        dotnet: "dotnet",
+        projects: "projects",
+        online: "online",
+        resume: "contact",
+        contact: "contact"
+      };
+
+      if (navMap[cmd]) {
+        setTimeout(() => {
+          const el = document.getElementById(navMap[cmd]);
+          if (el) {
+            // Scroll to element accounting for fixed header if any
+            const y = el.getBoundingClientRect().top + window.scrollY - 100;
+            window.scrollTo({ top: y, behavior: 'smooth' });
+          }
+        }, 300);
+      }
+    } else {
+      newHistory.push({ id: Date.now().toString() + "-err", type: "error", text: `'${cmd}' is not recognized as an internal or external command.` });
+    }
+
+    setHistory(newHistory);
+    setInput("");
+  };
+
+  useEffect(() => {
+    if (containerRef.current) {
+      containerRef.current.scrollTop = containerRef.current.scrollHeight;
+    }
+  }, [history]);
+
+  // Keep focus on input when clicking terminal area
+  const focusInput = () => {
+    inputRef.current?.focus({ preventScroll: true });
+  };
 
   return (
-    <div className="w-full max-w-3xl mx-auto mt-12 mb-24 px-4">
-      <div className="glass rounded-xl overflow-hidden border border-white/10 shadow-2xl">
-        <div className="flex items-center px-4 py-3 bg-white/5 border-b border-white/5">
-          <div className="flex gap-2">
-            <div className="w-3 h-3 rounded-full bg-red-500/80" />
-            <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
-            <div className="w-3 h-3 rounded-full bg-green-500/80" />
+    <div className="w-full relative z-20 pt-8 px-4 md:px-6 mb-12">
+      <motion.div
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+        className="max-w-4xl mx-auto"
+      >
+        <div 
+          className="rounded-xl overflow-hidden border border-white/10 shadow-2xl bg-[#0a0a0a] flex flex-col h-[350px]"
+          onClick={focusInput}
+        >
+          {/* Terminal Header */}
+          <div className="bg-zinc-900/80 px-4 py-3 flex items-center gap-2 border-b border-white/5 flex-shrink-0">
+            <div className="flex gap-2">
+              <div className="w-3 h-3 rounded-full bg-red-500/80" />
+              <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
+              <div className="w-3 h-3 rounded-full bg-green-500/80" />
+            </div>
+            <div className="flex-1 flex justify-center items-center gap-2 text-zinc-400 text-xs font-mono">
+              <TerminalIcon size={14} />
+              <span>terminal</span>
+            </div>
           </div>
-          <div className="mx-auto text-xs text-zinc-400 font-mono">
-            ashwin@portfolio ~ zsh
-          </div>
-        </div>
-        <div className="p-6 font-mono text-sm md:text-base">
-          <div className="flex flex-col gap-4">
-            {tabs.map((tab) => (
-              <div key={tab.id} className="flex items-center gap-2 group">
-                <span className="text-[#00ff99]">❯</span>
-                <a
-                  href={tab.href}
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`transition-colors duration-200 ${
-                    activeTab === tab.id
-                      ? "text-white font-medium"
-                      : "text-zinc-400 group-hover:text-zinc-200"
-                  }`}
-                >
-                  {tab.label}
-                </a>
-                {activeTab === tab.id && (
-                  <motion.div
-                    layoutId="cursor"
-                    className="w-2 h-5 bg-[#00ff99] ml-2 animate-pulse"
-                  />
-                )}
+          
+          {/* Terminal Body */}
+          <div ref={containerRef} className="p-4 md:p-6 font-mono text-sm md:text-base flex-1 overflow-y-auto hide-scrollbar flex flex-col gap-2">
+            {history.map((line) => (
+              <div 
+                key={line.id} 
+                className={`${line.type === 'error' ? 'text-red-400' : line.type === 'command' ? 'text-white' : 'text-[#00ff99]'}`}
+              >
+                {line.text}
               </div>
             ))}
+            
+            <form onSubmit={handleCommand} className="flex gap-2 mt-2 group relative">
+              <span className="text-white shrink-0">portfolio&gt;</span>
+              <div className="relative flex-1 flex items-center">
+                <input
+                  ref={inputRef}
+                  type="text"
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  className="w-full bg-transparent border-none outline-none text-[#00ff99] caret-transparent z-10"
+                  autoFocus
+                  spellCheck={false}
+                />
+                {/* Custom Blinking Cursor */}
+                <div 
+                  className="absolute left-0 top-0 bottom-0 pointer-events-none"
+                  style={{ transform: `translateX(${input.length}ch)` }}
+                >
+                  <div className="w-2.5 h-5 bg-[#00ff99] animate-pulse opacity-80" />
+                </div>
+              </div>
+            </form>
+            <div className="h-4 shrink-0" />
           </div>
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 }

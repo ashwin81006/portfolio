@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "framer-motion";
 import { Code2, Mail } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 
@@ -7,12 +8,24 @@ export default function Contact() {
   return (
     <section id="resume" className="py-24 relative z-10 border-t border-white/5 bg-black/50">
       <div className="max-w-4xl mx-auto px-4 md:px-6 text-center">
-        <h2 className="text-3xl md:text-5xl font-bold mb-6">
-          Let&apos;s build something <span className="text-gradient-emerald">together.</span>
-        </h2>
-        <p className="text-zinc-400 text-lg mb-12 max-w-xl mx-auto leading-relaxed">
-          I&apos;m always open to discussing new opportunities, exploring software architecture, or simply talking about the latest in the .NET ecosystem. If you are looking for a backend engineer who values practical execution and continuous refinement, my inbox is open.
-        </p>
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-16"
+        >
+          <div className="inline-flex items-center gap-2 text-[#00ff99] font-mono mb-4">
+            <span>08.</span>
+            <span>What&apos;s Next?</span>
+          </div>
+          <h2 className="text-4xl md:text-6xl font-bold font-display text-white mb-6">
+            Get In Touch
+          </h2>
+          <p className="text-zinc-400 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
+            Interested in my projects, want to collaborate, or just want to talk tech? Feel free to reach out.
+          </p>
+        </motion.div>
 
         <div className="flex justify-center gap-6 mb-16">
           <a
