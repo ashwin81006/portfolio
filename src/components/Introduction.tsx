@@ -105,7 +105,7 @@ export default function Introduction() {
                 <FaGithub size={18} />
                 <span className="text-sm font-medium font-sans">GitHub</span>
               </a>
-              <a href="https://www.linkedin.com/in/ashwin-siva-ab5217377/" target="_blank" rel="noopener noreferrer" title="LinkedIn Profile" className="px-4 py-2.5 rounded-full bg-white/[0.02] border border-white/10 text-zinc-400 hover:text-[#00ff99] hover:border-[#00ff99]/30 transition-all hover:scale-105 flex items-center gap-2">
+              <a href="https://www.linkedin.com/in/ashwinsiva08/" target="_blank" rel="noopener noreferrer" title="LinkedIn Profile" className="px-4 py-2.5 rounded-full bg-white/[0.02] border border-white/10 text-zinc-400 hover:text-[#00ff99] hover:border-[#00ff99]/30 transition-all hover:scale-105 flex items-center gap-2">
                 <FaLinkedin size={18} />
                 <span className="text-sm font-medium font-sans">LinkedIn</span>
               </a>
