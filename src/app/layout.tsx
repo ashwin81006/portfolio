@@ -22,6 +22,10 @@ export const metadata: Metadata = {
   description: "Portfolio of Ashwin Siva, a backend developer specializing in C#, .NET, and modern backend technologies.",
 };
 
+export const viewport = {
+  colorScheme: 'dark',
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -29,6 +33,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${fontInter.variable} ${fontSpaceGrotesk.variable} ${fontJetBrains.variable} dark antialiased scroll-smooth h-full`}>
+      <head>
+        <meta name="darkreader-lock" />
+      </head>
       <body className="min-h-full flex flex-col bg-black text-white font-sans selection:bg-[#00ff99] selection:text-black cursor-none">
         {children}
       </body>
