@@ -8,6 +8,8 @@ const detailedProjects = [
   {
     name: "MyBeat Crest",
     type: "Internship Project",
+    image: "/projects/mybeat-crest.svg",
+    imagePosition: "object-center",
     solution: "MyBeat Crest is a hospital management and analytics application designed for administrators, executives, and facility teams. It provides a centralized dashboard for monitoring operational metrics, overseeing facility information, and accessing key institutional data through a unified interface.",
     features: [
       "Executive Dashboard",
@@ -22,34 +24,52 @@ const detailedProjects = [
     demoText: "View on Microsoft Store →"
   },
   {
-    name: "DiskScope",
-    type: "Personal Project",
-    solution: "A Windows disk-usage analyzer that scans folders and files, identifies large files and directories, and visualizes storage usage through an interactive desktop interface. The scanning engine uses C++ for filesystem analysis, while a Python/PyQt6 interface presents the results with folder navigation, file details, charts, and storage statistics.",
-    tech: ["C++", "Python", "PyQt6", "JSON", "Matplotlib"],
-    github: "https://github.com/ashwin81006/DiskScope",
+    name: "CTRLX",
+    type: "Mobile & Desktop Systems",
+    image: "/projects/ctrlx.png",
+    imagePosition: "object-center",
+    solution: "A mobile-to-PC remote control suite that turns an Android smartphone into an ultra-low-latency wireless trackpad, soft keyboard (IME) with voice-to-text, media controller, and PC power manager, routing JSON commands over TCP sockets to a Java/Win32 desktop receiver.",
+    tech: ["Java", "Android", "TCP Sockets", "Win32 API", "Maven", "Gradle"],
+    github: "https://github.com/ashwin81006/ctrlx",
     demo: ""
   },
   {
-    name: "SentinelX",
-    type: "Personal Project",
-    solution: "An AI-powered security system that monitors login activity in real time and identifies suspicious authentication attempts. It combines risk scoring, geolocation, threat intelligence, and Isolation Forest-based anomaly detection to detect threats such as brute-force attacks and unusual login behaviour, with a centralized dashboard for security analysis and user activity monitoring.",
-    tech: ["Python", "Machine Learning", "Isolation Forest", "Security", "Threat Detection"],
-    github: "https://github.com/ashwin81006/sentinelx-security-monitoring-system",
-    demo: ""
-  },
-  {
-    name: "Smart Nutrition & Health Prediction System",
+    name: "AWS Monitor",
     type: "Machine Learning Project",
-    solution: "A Python-based machine learning application that analyzes nutritional and dietary data to generate health-related predictions and insights. The project combines data preprocessing and machine learning with a simple application workflow to explore how dietary patterns can be used for predictive analysis.",
-    tech: ["Python", "Machine Learning", "Pandas", "scikit-learn"],
-    github: "https://github.com/ashwin81006/Smart-Nutrition-and-Health-Prediction-System",
+    image: "/projects/aws-monitor.png",
+    imagePosition: "object-center",
+    solution: "An end-to-end meteorological quality control, anomaly detection, TreeSHAP explainability, and thermodynamic self-healing engine engineered for ISRO Automatic Weather Stations (VIT Vellore). Pairs a 13-feature physics-guided ML ensemble (Isolation Forest, One-Class SVM, LOF) with a FastAPI and .NET 10 MAUI dashboard.",
+    tech: ["Python", "FastAPI", ".NET 10 MAUI", "Scikit-Learn", "TreeSHAP"],
+    github: "https://github.com/ashwin81006/aws-monitor",
+    demo: ""
+  },
+  {
+    name: "FORGE",
+    type: "Systems & C++ Project",
+    image: "/projects/forge.png",
+    imagePosition: "object-right",
+    solution: "A high-performance lossless compression and archive management desktop application built in C++17 and Qt 6. Combines Canonical Huffman, LZW dictionary coding, and adaptive block-level selection inside a custom .forge binary container with SHA-256 and CRC-32 integrity verification.",
+    tech: ["C++17", "Qt 6", "CMake", "Huffman & LZW", "SHA-256"],
+    github: "https://github.com/ashwin81006/forge",
+    demo: ""
+  },
+  {
+    name: "MafiaCorp",
+    type: "Full-Stack & Game Server Project",
+    image: "/projects/mafiacorp.svg",
+    imagePosition: "object-right",
+    solution: "A real-time, cross-platform multiplayer social deduction game inspired by Discord MafiaBot. Features a high-performance Java Netty WebSocket game engine, an ASP.NET Core Web API with PostgreSQL and JWT auth, a .NET MAUI client (Android, Windows, iOS), and Dockerized deployment.",
+    tech: ["C#", ".NET MAUI", "ASP.NET Core", "Java Netty", "PostgreSQL", "Docker"],
+    github: "https://github.com/ashwin81006/mafia-corp",
     demo: ""
   },
   {
     name: "Dual Arena",
     type: "Game Development Project",
-    solution: "An interactive multiplayer 2D arena game featuring dynamic combat mechanics, real-time player interactions, and custom game physics.",
-    tech: ["C#", "Unity", "Game Development"],
+    image: "/projects/dual-arena.jpg",
+    imagePosition: "object-center",
+    solution: "An online 2D turn-based multiplayer fighting game built with Unity (URP), Node.js (Express), and MySQL. Features 4-digit room-code 1v1 duels, secret simultaneous move selection, heartbeat disconnect/forfeit detection, 4/8/16-player knockout tournaments, and persistent player stats across PC and Android.",
+    tech: ["C#", "Unity (URP)", "Node.js", "Express", "MySQL"],
     github: "https://github.com/ashwin81006/dual-arena-game",
     demo: ""
   }
@@ -83,20 +103,32 @@ export default function FeaturedProjects() {
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
                 className="group flex flex-col bg-white/[0.02] border border-white/10 rounded-xl overflow-hidden hover:border-[#00ff99]/30 transition-all duration-300 shadow-lg hover:shadow-[0_0_30px_rgba(0,255,153,0.05)]"
               >
-                {/* Visual Header / Preview Area */}
-                <div className="h-48 bg-gradient-to-br from-zinc-900 to-black border-b border-white/5 relative flex items-center justify-center overflow-hidden">
-                  {/* Subtle decorative background pattern */}
-                  <div className="absolute inset-0 opacity-[0.15] bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:12px_12px]" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-0" />
-                  
-                  {/* Large Project Number */}
-                  <div className="absolute top-4 left-6 text-5xl font-bold font-display text-white/5 z-10 transition-all group-hover:text-white/10 group-hover:scale-110">
+                {/* Visual Header / Hero Image */}
+                <div className="aspect-video bg-zinc-950 border-b border-white/5 relative overflow-hidden">
+                  <img
+                    src={project.image}
+                    alt={`${project.name} hero`}
+                    className={`w-full h-full object-cover ${project.imagePosition} transition-transform duration-500 group-hover:scale-105`}
+                  />
+
+                  {/* Layered Scrims for Title Contrast */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/45 to-transparent z-10" />
+                  <div className="absolute inset-0 bg-gradient-to-r from-[#0a0a0a]/75 via-transparent to-transparent z-10" />
+
+                  {/* Project Number Pill */}
+                  <div className="absolute top-4 left-5 z-20 px-2.5 py-1 rounded-md bg-black/60 backdrop-blur-md border border-white/10 text-xs font-mono text-[#00ff99] tracking-wider">
                     0{idx + 1}
                   </div>
-                  
-                  <h3 className="relative z-10 text-2xl font-bold font-display text-white px-6 text-center tracking-wide group-hover:text-[#00ff99] transition-colors">
-                    {project.name}
-                  </h3>
+
+                  {/* Bottom-Left Title Placement */}
+                  <div className="absolute bottom-4 left-5 right-5 z-20 flex flex-col gap-1">
+                    <span className="text-[11px] font-mono uppercase tracking-widest text-zinc-400">
+                      {project.type}
+                    </span>
+                    <h3 className="text-2xl font-bold font-display text-white tracking-wide group-hover:text-[#00ff99] transition-colors drop-shadow-md">
+                      {project.name}
+                    </h3>
+                  </div>
                 </div>
 
                 {/* Content Body */}

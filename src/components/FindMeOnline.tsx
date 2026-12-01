@@ -36,7 +36,7 @@ export default function FindMeOnline() {
       username: "@ASHWIN878",
       url: "https://leetcode.com/u/ASHWIN878/",
       icon: Code2,
-      extra: leetcodeSolved ? `${leetcodeSolved}+ Problems Solved` : "93+ Problems Solved"
+      extra: leetcodeSolved ? `${leetcodeSolved} Problems Solved` : "142 Problems Solved"
     },
     {
       platform: "LinkedIn",

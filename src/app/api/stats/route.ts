@@ -5,8 +5,8 @@ export const revalidate = 3600; // 1 hour
 
 export async function GET() {
   try {
-    let leetcodeSolved = 93; // Fallback
-    let githubRepos = 9; // Fallback
+    let leetcodeSolved = 142; // Fallback
+    let githubRepos = 16; // Fallback
 
     try {
       const leetcode = new LeetCode();
@@ -41,7 +41,7 @@ export async function GET() {
     
   } catch (error) {
     return NextResponse.json(
-      { leetcodeSolved: 93, githubRepos: 9 }, // Fallbacks
+      { leetcodeSolved: 142, githubRepos: 16 }, // Fallbacks
       { status: 500 }
     );
   }

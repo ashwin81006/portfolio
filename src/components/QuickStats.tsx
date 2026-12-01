@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import CountUp from "react-countup";
 
 export default function QuickStats() {
-  const [stats, setStats] = useState({ leetcode: 93, github: 9 });
+  const [stats, setStats] = useState({ leetcode: 142, github: 16 });
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
